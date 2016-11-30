@@ -1,5 +1,3 @@
-#MIT License#
-
 Copyright (c) 2016 Jurgen De León Rodriguez
 
 WARNING: This software can access some map providers and may viotile their 
