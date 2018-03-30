@@ -1,4 +1,4 @@
-Copyright (c) Tecno-Net 2016
+Copyright (c) MainSoft Technology 2016
 
 WARNING: This software can access some map providers and may viotile their 
 Terms of Service, you use it at your own risk, nothing is forcing you to 
