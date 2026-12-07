@@ -56,3 +56,5 @@ var places = google.SearchPlaces("Museums in Barranquilla, Colombia");
 - Check the response status. A 401 or 403 can indicate an invalid key, a missing API permission, or a restriction. A 429 indicates a rate limit.
 - Check `GMaps.Instance.Mode`. A provider using online tiles needs a network-enabled mode for cache misses.
 - If a request succeeds and the map still looks blank, check that the control has a nonzero size, a valid center, and an initialized UI layout.
+
+For C# examples, see [Routing and Location Services](Routing-and-Location-Services).

@@ -2,6 +2,7 @@
 
 - [Getting started](Getting-Started)
 - [Configuring map providers](Configuring-Map-Providers)
+- [Routing and Location Services](Routing-and-Location-Services)
 
 
 # GMap.NET - Maps For Windows#

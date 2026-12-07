@@ -77,3 +77,5 @@ Set `GMaps.Instance.Mode` before loading the map. The mode is shared by all cont
 | `AccessMode.CacheOnly` | Use available cached tiles without requesting them from the provider. |
 
 Use a writable directory for a control's `CacheLocation` if you need to override the default. Only download regions for offline use when the source permits it. A raster MBTiles file you are licensed to use can be opened with `MBTilesMapProvider.Instance.Open(path)`. Check the returned value before assigning the provider to a map.
+
+For C# examples, see [Routing and Location Services](Routing-and-Location-Services).
