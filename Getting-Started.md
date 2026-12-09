@@ -6,7 +6,7 @@
 | LINQPad and Windows Forms utilities | [GMap.NET.WinForms.Utils](https://www.nuget.org/packages/GMap.NET.WinForms.Utils) | `GMap.NET.WindowsForms.MapUtils` |
 | WPF | [GMap.NET.WinPresentation](https://www.nuget.org/packages/GMap.NET.WinPresentation) | `GMap.NET.WindowsPresentation` |
 | Avalonia | [GMap.NET.WinAvalonia](https://www.nuget.org/packages/GMap.NET.WinAvalonia) | `GMap.NET.Avalonia` |
-| Blazor Web App (.NET 10) | [GMap.NET.WebBlazor](https://www.nuget.org/packages/GMap.NET.WebBlazor) | `GMap.NET.WebBlazor` |
+| Blazor Web App (.NET 10) | [GMap.NET.Blazor](https://www.nuget.org/packages/GMap.NET.Blazor) | `GMap.NET.Blazor` |
 | Library or console app using provider services | [GMap.NET.Core](https://www.nuget.org/packages/GMap.NET.Core) | `GMap.NET` and `GMap.NET.MapProviders` |
 
 For example, run `dotnet add package GMap.NET.WinForms` in a Windows Forms project. The UI package pulls in Core. Check the package's Frameworks tab for the target frameworks of the version you install. If a provider is listed under **Unreleased** in the [release notes](https://github.com/judero01col/GMap.NET#release-notes), use a build that contains that provider.
@@ -23,7 +23,7 @@ Install-Package GMap.NET.WinForms
 Install-Package GMap.NET.WinForms.Utils
 Install-Package GMap.NET.WinPresentation
 Install-Package GMap.NET.WinAvalonia
-Install-Package GMap.NET.WebBlazor
+Install-Package GMap.NET.Blazor
 ```
 
 

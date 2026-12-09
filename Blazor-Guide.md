@@ -1,14 +1,14 @@
-GMap.NET.WebBlazor is a .NET 10 Razor class library for interactive Leaflet maps. The sample uses Blazor Interactive Server and can render browser-accessible raster sources or raster tiles served through GMap.NET.Core.
+GMap.NET.Blazor is a .NET 10 Razor class library for interactive Leaflet maps. The sample uses Blazor Interactive Server and can render browser-accessible raster sources or raster tiles served through GMap.NET.Core.
 
 ## Install from NuGet
 
 From the directory of a .NET 10 Blazor Web App, install the package.
 
 ```sh
-dotnet add package GMap.NET.WebBlazor
+dotnet add package GMap.NET.Blazor
 ```
 
-In Visual Studio's Package Manager Console, use `Install-Package GMap.NET.WebBlazor`.
+In Visual Studio's Package Manager Console, use `Install-Package GMap.NET.Blazor`.
 
 
 ## Run the demo
@@ -43,12 +43,12 @@ The Android project can also be opened directly in Visual Studio with the .NET M
 
 ## Embed the map in an application
 
-Install `GMap.NET.WebBlazor` and enable Interactive Server. When building from source, use a project reference to `GMap.NET.WebBlazor`. The demo host shows how to load Leaflet CSS and JavaScript ahead of Blazor and configure the static assets. [Demo host](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Components/App.razor) · [Server startup](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Program.cs)
+Install `GMap.NET.Blazor` and enable Interactive Server. When building from source, use a project reference to `GMap.NET.Blazor`. The demo host shows how to load Leaflet CSS and JavaScript ahead of Blazor and configure the static assets. [Demo host](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Components/App.razor) · [Server startup](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Program.cs)
 
 In an interactive component, set the center and zoom. `TileLayer` accepts a browser-accessible raster URL template and attribution. The default layer is OpenStreetMap.
 
 ```razor
-@using GMap.NET.WebBlazor
+@using GMap.NET.Blazor
 @using static Microsoft.AspNetCore.Components.Web.RenderMode
 @rendermode InteractiveServer
 
