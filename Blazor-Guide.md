@@ -1,11 +1,11 @@
-GMap.NET.Blazor is a .NET 10 Razor class library for interactive Leaflet maps. The sample uses Blazor Interactive Server and can render browser-accessible raster sources or raster tiles served through GMap.NET.Core.
+GMap.NET.WebBlazor is a .NET 10 Razor class library for interactive Leaflet maps. The sample uses Blazor Interactive Server and can render browser-accessible raster sources or raster tiles served through GMap.NET.Core.
 
 ## Run the demo
 
 From the repository root, run the demo with the .NET 10 SDK.
 
 ```powershell
-dotnet run --project Demo/Demo.Blazor
+dotnet run --project Demo/Demo.WebBlazor
 ```
 
 Open [the local demo](http://localhost:5184). The default setup loads Leaflet and OpenStreetMap tiles over the network. Choose a base map in **Map provider**. The selector lists the Core catalog and explains which entries need credentials, a local file, or a projection other than Web Mercator. Some entries use legacy services or cover only specific areas.
@@ -16,12 +16,12 @@ Use **Export and animation** to transfer overlay data as JSON or save the visibl
 
 ## Embed the map in an application
 
-Reference the `GMap.NET.Blazor` project and enable Interactive Server. The demo host shows how to load Leaflet CSS and JavaScript ahead of Blazor and configure the static assets. [Demo host](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.Blazor/Components/App.razor) · [Server startup](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.Blazor/Program.cs)
+Reference the `GMap.NET.WebBlazor` project and enable Interactive Server. The demo host shows how to load Leaflet CSS and JavaScript ahead of Blazor and configure the static assets. [Demo host](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Components/App.razor) · [Server startup](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Program.cs)
 
 In an interactive component, set the center and zoom. `TileLayer` accepts a browser-accessible raster URL template and attribution. The default layer is OpenStreetMap.
 
 ```razor
-@using GMap.NET.Blazor
+@using GMap.NET.WebBlazor
 @using static Microsoft.AspNetCore.Components.Web.RenderMode
 @rendermode InteractiveServer
 
@@ -32,11 +32,11 @@ In an interactive component, set the center and zoom. `TileLayer` accepts a brow
 }
 ```
 
-Pass `Markers` or `Route` to draw overlays, and use `MapClicked` to receive the clicked coordinates. When the application uses Core providers on the server, keep credentials server-side and pass the browser your tile endpoint. The demo's map host shows how to configure Core providers, validate XYZ coordinates, and return raster images with their proper MIME types. [Core tile host example](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.Blazor/DemoMap.cs)
+Pass `Markers` or `Route` to draw overlays, and use `MapClicked` to receive the clicked coordinates. When the application uses Core providers on the server, keep credentials server-side and pass the browser your tile endpoint. The demo's map host shows how to configure Core providers, validate XYZ coordinates, and return raster images with their proper MIME types. [Core tile host example](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/DemoMap.cs)
 
 ## Configure demo providers
 
-Configure the `MapTiles` section in [appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.Blazor/appsettings.json) before starting the demo. For local credentials, put the values in the same section of `Demo/Demo.Blazor/appsettings.Development.json`. The Development launch profile loads this ignored file automatically.
+Configure the `MapTiles` section in [appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json) before starting the demo. For local credentials, put the values in the same section of `Demo/Demo.WebBlazor/appsettings.Development.json`. The Development launch profile loads this ignored file automatically.
 
 | Provider | Key under `MapTiles` |
 | --- | --- |
