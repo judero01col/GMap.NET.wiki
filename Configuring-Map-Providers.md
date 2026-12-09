@@ -4,6 +4,22 @@ Import `GMap.NET.MapProviders` and assign the desired provider to the control's 
 
 Configure credentials before selecting a provider. Read them from application configuration or environment variables, restrict credentials to the services the application uses, and keep them out of source code and logs. The examples below assume the variables holding credentials have already been loaded.
 
+## Configure the desktop demos
+
+WinForms, WPF, and Avalonia copy the shared `Demo/Desktop/appsettings.json` template to their build output. For local credentials, create `Demo/Desktop/appsettings.Local.json` with the following structure and rebuild the demo. Each demo loads settings from its executable directory. The local file is ignored by Git and excluded from publish output.
+
+```json
+{
+  "MapTiles": {
+    "GoogleApiKey": "",
+    "GraphHopperApiKey": ""
+  }
+}
+```
+
+Fill in only the keys needed for the geographic services you use. For the web demo, see the [Blazor Guide](Blazor-Guide).
+
+
 ## Map layers and credentials
 
 | Provider | Registered layers | Setup |
