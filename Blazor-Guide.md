@@ -29,6 +29,8 @@ Use **Export and animation** to transfer overlay data as JSON or save the visibl
 
 The Android sample hosts `GMapView` in a .NET MAUI `BlazorWebView`. It runs the Razor component and its bundled Leaflet assets on the device. The OpenStreetMap base layer downloads tiles over HTTPS. The landmark markers and route are included as sample data.
 
+Choose a layer in **Map provider**. The Android demo uses GMap.NET.Core on the device for Google Maps, Google Satellite, Bing Maps, Bing Satellite, ArcGIS World Street, and ArcGIS World Topo. It sends the raster images to the local WebView without a separate tile server or a configured API key. The OpenStreetMap default uses the public tile URL directly.
+
 Use the .NET 10 SDK with the `maui-android` workload and an Android emulator or device. The app requires Android API 24 or higher. From the repository root, run:
 
 ```powershell
