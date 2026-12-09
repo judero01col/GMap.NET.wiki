@@ -92,6 +92,8 @@ if (alternativeStatus == DirectionsStatusCode.OK)
 
 The Google provider uses [Compute Routes](https://developers.google.com/maps/documentation/routes/reference/rest/v2/TopLevel/computeRoutes) for these methods. GraphHopper uses its own credentials and its GMap.NET routing overload accepts coordinates. Geocode the addresses first when using GraphHopper.
 
+Routes API supplies endpoint coordinates. For address-based requests, `GDirections` preserves the supplied addresses. Use reverse geocoding to get formatted addresses for coordinate-based requests. [Routes API attribution policies](https://developers.google.com/maps/documentation/routes/policies)
+
 ## Geocode an address and look up the nearest address
 
 ```csharp
@@ -128,6 +130,8 @@ foreach (var place in places)
 ```
 
 An empty list means there were no results. A failed request can throw an exception. Handle authentication errors and throttling in your application's error handling.
+
+Google bills Text Search according to the requested fields. Follow the display and attribution requirements when showing the results. [Places API policies](https://developers.google.com/maps/documentation/places/web-service/policies)
 
 ## Snap recorded GPS points to roads
 

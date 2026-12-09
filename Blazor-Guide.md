@@ -1,0 +1,63 @@
+GMap.NET.Blazor is a .NET 10 Razor class library for interactive Leaflet maps. The sample uses Blazor Interactive Server and can render browser-accessible raster sources or raster tiles served through GMap.NET.Core.
+
+## Run the demo
+
+From the repository root, run the demo with the .NET 10 SDK.
+
+```powershell
+dotnet run --project Demo/Demo.Blazor
+```
+
+Open [the local demo](http://localhost:5184). The default setup loads Leaflet and OpenStreetMap tiles over the network. Choose a base map in **Map provider**. The selector lists the Core catalog and explains which entries need credentials, a local file, or a projection other than Web Mercator. Some entries use legacy services or cover only specific areas.
+
+Use **Coordinates and search** to jump to a latitude and longitude or look up a place. Click or drag the position pin to set the current location. Use **Markers and polygons** to add, move, or remove overlays, then use **Routes** to set the endpoints and fit the resulting path. Routing and geocoding use the selected provider when it supports the relevant service. The demo uses OpenStreetMap as the fallback for providers without that service.
+
+Use **Export and animation** to transfer overlay data as JSON or save the visible map as SVG. The SVG includes raster tiles the browser can read. The panel also offers a performance test, simulated transport, and live Vilnius vehicle positions. The web map uses a fixed north-up orientation.
+
+## Embed the map in an application
+
+Reference the `GMap.NET.Blazor` project and enable Interactive Server. The demo host shows how to load Leaflet CSS and JavaScript ahead of Blazor and configure the static assets. [Demo host](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.Blazor/Components/App.razor) · [Server startup](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.Blazor/Program.cs)
+
+In an interactive component, set the center and zoom. `TileLayer` accepts a browser-accessible raster URL template and attribution. The default layer is OpenStreetMap.
+
+```razor
+@using GMap.NET.Blazor
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveServer
+
+<GMapView Center="@center" Zoom="14" />
+
+@code {
+    private readonly MapPosition center = new(10.99337, -74.79731);
+}
+```
+
+Pass `Markers` or `Route` to draw overlays, and use `MapClicked` to receive the clicked coordinates. When the application uses Core providers on the server, keep credentials server-side and pass the browser your tile endpoint. The demo's map host shows how to configure Core providers, validate XYZ coordinates, and return raster images with their proper MIME types. [Core tile host example](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.Blazor/DemoMap.cs)
+
+## Configure demo providers
+
+Set these environment variables for the Blazor server before starting the demo.
+
+| Provider | Server setting |
+| --- | --- |
+| Azure Maps | `MapTiles__AzureSubscriptionKey` |
+| MapTiler | `MapTiles__MapTilerApiKey` |
+| Mapbox | `MapTiles__MapboxAccessToken` |
+| Stadia Maps | `MapTiles__StadiaApiKey` |
+| TomTom | `MapTiles__TomTomApiKey` |
+| Legacy HERE | `MapTiles__HereAppId` and `MapTiles__HereAppCode` |
+| CloudMade | `MapTiles__CloudMadeApiKey` |
+| CustomMapProvider | `MapTiles__CustomTileUrl` with an HTTPS template containing `{z}`, `{x}`, and `{y}` |
+
+Legacy Yahoo entries are displayed as unavailable because their tile requests use embedded credentials. To supply the required display credits for an online source, set `MapTiles:Providers:<provider-guid>:Attribution` and `MapTiles:Providers:<provider-guid>:AttributionUrl` in ASP.NET Core configuration. For geographic services, see [Routing and Location Services](Routing-and-Location-Services).
+
+## Use MBTiles and the browser cache
+
+Set `MapTiles__MbTilesPath` to a local raster MBTiles file containing PNG, JPEG, or WebP tiles. Core reads the tiles and the demo uses the tileset's zoom limits and attribution. Set `MapTiles__Attribution` and `MapTiles__AttributionUrl` if the data source requires different text or a link.
+
+```powershell
+$env:MapTiles__MbTilesPath = 'C:\maps\barranquilla.mbtiles'
+dotnet run --project Demo/Demo.Blazor
+```
+
+With the MBTiles layer selected, open **Tile cache and area**. Choose server-only, server-and-cache, or cache-only tile access. To prefetch, select two corners on the map. The demo prefetches up to 64 tiles at the current zoom. Use this panel to clear, export, or import the browser tile cache. The interactive controls still require a running Blazor server in cache-only mode.

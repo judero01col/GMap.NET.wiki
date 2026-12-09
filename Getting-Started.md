@@ -3,11 +3,14 @@
 | Application | NuGet package | Control namespace |
 | --- | --- | --- |
 | Windows Forms | [GMap.NET.WinForms](https://www.nuget.org/packages/GMap.NET.WinForms) | `GMap.NET.WindowsForms` |
+| LINQPad and Windows Forms utilities | [GMap.NET.WinForms.Utils](https://www.nuget.org/packages/GMap.NET.WinForms.Utils) | `GMap.NET.WindowsForms.MapUtils` |
 | WPF | [GMap.NET.WinPresentation](https://www.nuget.org/packages/GMap.NET.WinPresentation) | `GMap.NET.WindowsPresentation` |
 | Avalonia | [GMap.NET.WinAvalonia](https://www.nuget.org/packages/GMap.NET.WinAvalonia) | `GMap.NET.Avalonia` |
 | Library or console app using provider services | [GMap.NET.Core](https://www.nuget.org/packages/GMap.NET.Core) | `GMap.NET` and `GMap.NET.MapProviders` |
 
 For example, run `dotnet add package GMap.NET.WinForms` in a Windows Forms project. The UI package pulls in Core. Check the package's Frameworks tab for the target frameworks of the version you install. If a provider is listed under **Unreleased** in the [release notes](https://github.com/judero01col/GMap.NET#release-notes), use a build that contains that provider.
+
+For .NET 10 interactive web applications, see the [Blazor guide](Blazor-Guide). To build the libraries from source, see [Building and testing](Building-and-Testing).
 
 ## Display a map
 
@@ -79,3 +82,7 @@ Set `GMaps.Instance.Mode` before loading the map. The mode is shared by all cont
 Use a writable directory for a control's `CacheLocation` if you need to override the default. Only download regions for offline use when the source permits it. A raster MBTiles file you are licensed to use can be opened with `MBTilesMapProvider.Instance.Open(path)`. Check the returned value before assigning the provider to a map.
 
 For C# examples, see [Routing and Location Services](Routing-and-Location-Services).
+
+## Use the map in LINQPad 5
+
+Use `DumpMarkers` or `DumpRoute` to display map data in a LINQPad result pane. To share one map, pass the same panel name. When referencing build DLLs directly, set SQLite's `PreLoadSQLite_BaseDirectory` to the directory containing the `x86` and `x64` folders with `SQLite.Interop.dll` before creating the map control.
