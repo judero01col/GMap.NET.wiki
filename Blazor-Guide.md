@@ -25,6 +25,20 @@ Use **Coordinates and search** to jump to a latitude and longitude or look up a 
 
 Use **Export and animation** to transfer overlay data as JSON or save the visible map as SVG. The SVG includes raster tiles the browser can read. The panel also offers a performance test, simulated transport, and live Vilnius vehicle positions. The web map uses a fixed north-up orientation.
 
+## Run the Android Blazor Hybrid demo
+
+The Android sample hosts `GMapView` in a .NET MAUI `BlazorWebView`. It runs the Razor component on the device and loads Leaflet and the OpenStreetMap base layer over HTTPS. The landmark markers and route are included as sample data.
+
+Use the .NET 10 SDK with the `maui-android` workload and an Android emulator or device. The app requires Android API 24 or higher. From the repository root, run:
+
+```powershell
+dotnet workload restore Demo/Demo.AndroidBlazor/Demo.AndroidBlazor.csproj
+dotnet build Demo/Demo.AndroidBlazor/Demo.AndroidBlazor.csproj -t:Run -f net10.0-android
+```
+
+The Android project can also be opened directly in Visual Studio with the .NET MAUI tools installed. Use the **Base map**, **Landmarks**, and **Route** switches to toggle layers, select **Fit route** to center the sample route, or tap the map to read coordinates. [Android demo source](https://github.com/judero01col/GMap.NET/tree/master/Demo/Demo.AndroidBlazor)
+
+
 ## Embed the map in an application
 
 Install `GMap.NET.WebBlazor` and enable Interactive Server. When building from source, use a project reference to `GMap.NET.WebBlazor`. The demo host shows how to load Leaflet CSS and JavaScript ahead of Blazor and configure the static assets. [Demo host](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Components/App.razor) · [Server startup](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Program.cs)
