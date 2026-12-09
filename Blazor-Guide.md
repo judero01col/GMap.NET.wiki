@@ -36,28 +36,31 @@ Pass `Markers` or `Route` to draw overlays, and use `MapClicked` to receive the 
 
 ## Configure demo providers
 
-Set these environment variables for the Blazor server before starting the demo.
+Configure the `MapTiles` section in [appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.Blazor/appsettings.json) before starting the demo. For local credentials, put the values in the same section of `Demo/Demo.Blazor/appsettings.Development.json`. The Development launch profile loads this ignored file automatically.
 
-| Provider | Server setting |
+| Provider | Key under `MapTiles` |
 | --- | --- |
-| Azure Maps | `MapTiles__AzureSubscriptionKey` |
-| MapTiler | `MapTiles__MapTilerApiKey` |
-| Mapbox | `MapTiles__MapboxAccessToken` |
-| Stadia Maps | `MapTiles__StadiaApiKey` |
-| TomTom | `MapTiles__TomTomApiKey` |
-| Legacy HERE | `MapTiles__HereAppId` and `MapTiles__HereAppCode` |
-| CloudMade | `MapTiles__CloudMadeApiKey` |
-| CustomMapProvider | `MapTiles__CustomTileUrl` with an HTTPS template containing `{z}`, `{x}`, and `{y}` |
+| Azure Maps | `AzureSubscriptionKey` |
+| MapTiler | `MapTilerApiKey` |
+| Mapbox | `MapboxAccessToken` |
+| Stadia Maps | `StadiaApiKey` |
+| TomTom | `TomTomApiKey` |
+| Legacy HERE | `HereAppId` and `HereAppCode` |
+| CloudMade | `CloudMadeApiKey` |
+| CustomMapProvider | `CustomTileUrl` with an HTTPS template containing `{z}`, `{x}`, and `{y}` |
 
 Legacy Yahoo entries are displayed as unavailable because their tile requests use embedded credentials. To supply the required display credits for an online source, set `MapTiles:Providers:<provider-guid>:Attribution` and `MapTiles:Providers:<provider-guid>:AttributionUrl` in ASP.NET Core configuration. For geographic services, see [Routing and Location Services](Routing-and-Location-Services).
 
 ## Use MBTiles and the browser cache
 
-Set `MapTiles__MbTilesPath` to a local raster MBTiles file containing PNG, JPEG, or WebP tiles. Core reads the tiles and the demo uses the tileset's zoom limits and attribution. Set `MapTiles__Attribution` and `MapTiles__AttributionUrl` if the data source requires different text or a link.
+Set `MbTilesPath` to a local raster MBTiles file containing PNG, JPEG, or WebP tiles. Core reads the tiles and the demo uses the tileset's zoom limits and attribution. Set `Attribution` and `AttributionUrl` if the data source requires different text or a link.
 
-```powershell
-$env:MapTiles__MbTilesPath = 'C:\maps\barranquilla.mbtiles'
-dotnet run --project Demo/Demo.Blazor
+```json
+{
+  "MapTiles": {
+    "MbTilesPath": "C:/maps/barranquilla.mbtiles"
+  }
+}
 ```
 
 With the MBTiles layer selected, open **Tile cache and area**. Choose server-only, server-and-cache, or cache-only tile access. To prefetch, select two corners on the map. The demo prefetches up to 64 tiles at the current zoom. Use this panel to clear, export, or import the browser tile cache. The interactive controls still require a running Blazor server in cache-only mode.
