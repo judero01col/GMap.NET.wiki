@@ -12,6 +12,19 @@ For example, run `dotnet add package GMap.NET.WinForms` in a Windows Forms proje
 
 For .NET 10 interactive web applications, see the [Blazor guide](Blazor-Guide). To build the libraries from source, see [Building and testing](Building-and-Testing).
 
+## Install from NuGet
+
+Install the NuGet package for your application from Visual Studio's Package Manager Console.
+
+```powershell
+Install-Package GMap.NET.Core
+Install-Package GMap.NET.WinForms
+Install-Package GMap.NET.WinForms.Utils
+Install-Package GMap.NET.WinPresentation
+Install-Package GMap.NET.WinAvalonia
+```
+
+
 ## Display a map
 
 In Windows Forms, add a `GMapControl` to the form or create it in code. This example runs inside the form constructor after `InitializeComponent()`.
