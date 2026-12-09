@@ -1,5 +1,16 @@
 GMap.NET.WebBlazor is a .NET 10 Razor class library for interactive Leaflet maps. The sample uses Blazor Interactive Server and can render browser-accessible raster sources or raster tiles served through GMap.NET.Core.
 
+## Install from NuGet
+
+From the directory of a .NET 10 Blazor Web App, install the package.
+
+```sh
+dotnet add package GMap.NET.WebBlazor
+```
+
+In Visual Studio's Package Manager Console, use `Install-Package GMap.NET.WebBlazor`.
+
+
 ## Run the demo
 
 From the repository root, run the demo with the .NET 10 SDK.
@@ -16,7 +27,7 @@ Use **Export and animation** to transfer overlay data as JSON or save the visibl
 
 ## Embed the map in an application
 
-Reference the `GMap.NET.WebBlazor` project and enable Interactive Server. The demo host shows how to load Leaflet CSS and JavaScript ahead of Blazor and configure the static assets. [Demo host](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Components/App.razor) · [Server startup](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Program.cs)
+Install `GMap.NET.WebBlazor` and enable Interactive Server. When building from source, use a project reference to `GMap.NET.WebBlazor`. The demo host shows how to load Leaflet CSS and JavaScript ahead of Blazor and configure the static assets. [Demo host](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Components/App.razor) · [Server startup](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Program.cs)
 
 In an interactive component, set the center and zoom. `TileLayer` accepts a browser-accessible raster URL template and attribution. The default layer is OpenStreetMap.
 
