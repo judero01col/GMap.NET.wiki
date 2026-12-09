@@ -27,7 +27,7 @@ Use **Export and animation** to transfer overlay data as JSON or save the visibl
 
 ## Run the Android Blazor Hybrid demo
 
-The Android sample hosts `GMapView` in a .NET MAUI `BlazorWebView`. It runs the Razor component on the device and loads Leaflet and the OpenStreetMap base layer over HTTPS. The landmark markers and route are included as sample data.
+The Android sample hosts `GMapView` in a .NET MAUI `BlazorWebView`. It runs the Razor component and its bundled Leaflet assets on the device. The OpenStreetMap base layer downloads tiles over HTTPS. The landmark markers and route are included as sample data.
 
 Use the .NET 10 SDK with the `maui-android` workload and an Android emulator or device. The app requires Android API 24 or higher. From the repository root, run:
 
