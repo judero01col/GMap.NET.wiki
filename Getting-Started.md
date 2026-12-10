@@ -109,4 +109,4 @@ For provider-specific cache behavior and attribution, see [Configuring map provi
 
 ## Use the map in LINQPad 5
 
-Use `DumpMarkers` or `DumpRoute` to display map data in a LINQPad result pane. To share one map, pass the same panel name. When referencing build DLLs directly, set SQLite's `PreLoadSQLite_BaseDirectory` to the directory containing the `x86` and `x64` folders with `SQLite.Interop.dll` before creating the map control.
+Use `DumpMarkers` and `DumpRoute` from GMap.NET.Utils to show points and ordered paths in a LINQPad result panel. The [LINQPad utilities guide](Utils-Guide) includes setup and query examples.

@@ -10,6 +10,7 @@
 - [WPF](WPF-Guide)
 - [Avalonia](Avalonia-Guide)
 - [Blazor](Blazor-Guide)
+- [LINQPad (Utils)](Utils-Guide)
 
 **Maps and services**
 

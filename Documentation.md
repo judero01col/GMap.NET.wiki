@@ -7,7 +7,7 @@ Start from the [wiki home](Home) for the full guide list, or jump directly to a 
 | Build a WPF map with XAML and interactive shapes | [WPF guide](WPF-Guide) |
 | Add a map control to an Avalonia view | [Avalonia guide](Avalonia-Guide) |
 | Embed a map in Blazor or .NET MAUI Blazor Hybrid | [Blazor guide](Blazor-Guide#embed-the-map-in-an-application) |
-| Display a map in LINQPad | [LINQPad utilities](Getting-Started#use-the-map-in-linqpad-5) |
+| Display a map in LINQPad | [LINQPad utilities](Utils-Guide) |
 | Set tile credentials and attribution | [Map layers and credentials](Configuring-Map-Providers#map-layers-and-credentials) |
 | Diagnose missing tiles or denied requests | [Provider troubleshooting](Configuring-Map-Providers#troubleshoot-a-blank-map-or-denied-request) |
 | Use cached tiles or a local MBTiles file | [Select a cache mode](Getting-Started#select-a-cache-mode) |

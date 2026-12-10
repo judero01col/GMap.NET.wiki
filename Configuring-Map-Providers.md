@@ -6,7 +6,7 @@ Configure credentials before selecting a provider. Read them from application co
 
 ## Configure the desktop demos
 
-WinForms, WPF, and Avalonia copy the shared `Demo/Desktop/appsettings.json` template to their build output. For local credentials, create `Demo/Desktop/appsettings.Local.json` with the following structure and rebuild the demo. Each demo loads settings from its executable directory. The local file is ignored by Git and excluded from publish output.
+The shared [demo appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json) provides the defaults for Blazor Web and the WinForms, WPF, and Avalonia demos. The desktop projects copy it to their build output. For local credentials, create `Demo/Desktop/appsettings.Local.json` with the following structure and rebuild the demo. Each demo loads settings from its executable directory. The local file is ignored by Git and excluded from publish output.
 
 ```json
 {
