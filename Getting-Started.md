@@ -69,6 +69,8 @@ For complete examples with markers, polygons, and routes, see the [WinForms guid
 
 ### Avalonia setup
 
+For a complete example with markers, polygons, and routes, see the [Avalonia guide](Avalonia-Guide).
+
 In the Avalonia view, declare `xmlns:gmap="using:GMap.NET.Avalonia"` and add `<gmap:GMapControl x:Name="Map" />`. After `InitializeComponent()`, set `Map.MapProvider`, `Map.Position`, `Map.MinZoom`, `Map.MaxZoom`, and `Map.Zoom`. Add Avalonia markers to the control's `Markers` collection. [Package README](https://github.com/judero01col/GMap.NET/blob/master/GMap.NET/GMap.NET.Avalonia/README.md) · [Avalonia demo](https://github.com/judero01col/GMap.NET/tree/master/Demo/Demo.AvaloniaUi)
 
 ## Draw a route

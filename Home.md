@@ -11,7 +11,7 @@ Use GMap.NET to display maps in Windows Forms, WPF, Avalonia, or Blazor, and to 
 | --- | --- |
 | Windows Forms | [WinForms guide](WinForms-Guide) |
 | WPF | [WPF guide](WPF-Guide) |
-| Avalonia | [Avalonia setup](Getting-Started#avalonia-setup) |
+| Avalonia | [Avalonia guide](Avalonia-Guide) |
 | Blazor and .NET MAUI Blazor Hybrid | [Blazor guide](Blazor-Guide) |
 
 ## Configure maps and services

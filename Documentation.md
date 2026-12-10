@@ -5,7 +5,7 @@ Start from the [wiki home](Home) for the full guide list, or jump directly to a 
 | Select a package for your application | [Choose a package](Getting-Started#choose-a-package) |
 | Add markers, polygons, and routes to a Windows Forms map | [WinForms guide](WinForms-Guide) |
 | Build a WPF map with XAML and interactive shapes | [WPF guide](WPF-Guide) |
-| Add a map control to an Avalonia view | [Avalonia setup](Getting-Started#avalonia-setup) |
+| Add a map control to an Avalonia view | [Avalonia guide](Avalonia-Guide) |
 | Embed a map in Blazor or .NET MAUI Blazor Hybrid | [Blazor guide](Blazor-Guide#embed-the-map-in-an-application) |
 | Display a map in LINQPad | [LINQPad utilities](Getting-Started#use-the-map-in-linqpad-5) |
 | Set tile credentials and attribution | [Map layers and credentials](Configuring-Map-Providers#map-layers-and-credentials) |

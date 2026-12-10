@@ -8,7 +8,7 @@
 
 - [WinForms](WinForms-Guide)
 - [WPF](WPF-Guide)
-- [Avalonia](Getting-Started#avalonia-setup)
+- [Avalonia](Avalonia-Guide)
 - [Blazor](Blazor-Guide)
 
 **Maps and services**
