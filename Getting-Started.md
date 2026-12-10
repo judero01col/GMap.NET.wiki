@@ -69,6 +69,8 @@ For WPF, declare `xmlns:gmap="clr-namespace:GMap.NET.WindowsPresentation;assembl
 
 See the [WinForms, WPF, and Avalonia demos](https://github.com/judero01col/GMap.NET/tree/master/Demo) for working projects.
 
+For a complete example with clickable markers, polygons, and routes, see the [WinForms guide](WinForms-Guide).
+
 ## Draw a route
 
 A routing provider may be different from the map background. This WinForms example uses Google Routes API and draws the returned route on an existing `map`. Enable Routes API and authorize the configured key as described in [Configuring map providers](Configuring-Map-Providers). Run the network request off the UI thread and add the overlay on the UI thread.
