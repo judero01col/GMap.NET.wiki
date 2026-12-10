@@ -103,7 +103,7 @@ Blazor Web uses the defaults in [appsettings.json](https://github.com/judero01co
 
 See the [demo credential table](Configuring-Map-Providers#configure-demo-credentials) for all keys and the providers that use them. For `CustomMapProvider`, set `MapTiles:CustomTileUrl` to an HTTPS tile template containing `{z}`, `{x}`, and `{y}`.
 
-The legacy Yahoo satellite and hybrid entries appear as unavailable in the demo. To supply the required display credits for an online source, set `MapTiles:Providers:<provider-guid>:Attribution` and `MapTiles:Providers:<provider-guid>:AttributionUrl` in ASP.NET Core configuration. For geographic services, see [Routing and Location Services](Routing-and-Location-Services).
+To supply the required display credits for an online source, set `MapTiles:Providers:<provider-guid>:Attribution` and `MapTiles:Providers:<provider-guid>:AttributionUrl` in ASP.NET Core configuration. For geographic services, see [Routing and Location Services](Routing-and-Location-Services).
 
 ## Use MBTiles and the browser cache
 

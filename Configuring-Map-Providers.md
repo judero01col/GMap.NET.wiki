@@ -22,7 +22,6 @@ The demos share [appsettings.json](https://github.com/judero01col/GMap.NET/blob/
 | TomTom Orbis | `TomTomApiKey` | TomTom Streets and Satellite. |
 | Nearmap | `NearMapApiKey` | `NearMap` vertical imagery. |
 | Legacy HERE | `HereAppId` and `HereAppCode` | Both values are required for the legacy HERE providers. |
-| CloudMade | `CloudMadeApiKey` | Key for the legacy CloudMade provider. |
 
 ### Development settings and precedence
 
@@ -95,6 +94,25 @@ var google = GMapProviders.GoogleMap;
 google.ApiKey = googleApiKey;
 var places = google.SearchPlaces("Museums in Barranquilla, Colombia");
 ```
+
+## Removed tile providers
+
+The catalog no longer includes the retired Osmarender (Tiles@home) and OpenMapSurfer layers. The cleanup also removed the remaining legacy tile adapters and their demo references. [Provider removal commit](https://github.com/judero01col/GMap.NET/commit/5a67bd2)
+
+## Provider test results
+
+The .NET 10 run for the provider removal change passed all 9 offline tests and all 19 integration tests. The integration suite covered Google Maps, GraphHopper, and OpenStreetMap.
+
+All 11 live tile requests returned raster images for the Paris sample at zoom 10, tile X 518 and Y 352. The run used local Development credentials where required. The results describe this sample and configuration.
+
+| Provider | PNG layers | JPEG layers |
+| --- | --- | --- |
+| OpenStreetMap | Standard | |
+| Google | Maps | Satellite |
+| MapTiler | Streets | |
+| Mapbox | Streets | Satellite |
+| Stadia | Stamen Toner and Terrain | Stamen Watercolor |
+| TomTom Orbis | Streets | Satellite |
 
 ## Troubleshoot a blank map or denied request
 
