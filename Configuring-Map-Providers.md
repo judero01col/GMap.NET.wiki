@@ -4,21 +4,34 @@ Import `GMap.NET.MapProviders` and assign the desired provider to the control's 
 
 Configure credentials before selecting a provider. Read them from application configuration or environment variables, restrict credentials to the services the application uses, and keep them out of source code and logs. The examples below assume the variables holding credentials have already been loaded.
 
-## Configure the desktop demos
+## Configure demo credentials
 
-The shared [demo appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json) provides the defaults for Blazor Web and the WinForms, WPF, and Avalonia demos. The desktop projects copy it to their build output. For local credentials, create `Demo/Desktop/appsettings.Local.json` with the following structure and rebuild the demo. Each demo loads settings from its executable directory. The local file is ignored by Git and excluded from publish output.
+The demos share [appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json). Put each credential under `MapTiles`. The names below are relative to that section, so `BingClientKey` is read as `MapTiles:BingClientKey`.
 
-```json
-{
-  "MapTiles": {
-    "GoogleApiKey": "",
-    "GraphHopperApiKey": ""
-  }
-}
-```
+[ProviderCredentials.Configure](https://github.com/judero01col/GMap.NET/blob/master/Demo/Shared/ProviderCredentials.cs) reads the settings supplied by each demo, trims the values, and applies them to the provider instance. For layers that require credentials, it reports which setting is missing. Blazor Web shows that message beside the unavailable layer.
 
-Fill in only the keys needed for the geographic services you use. For the web demo, see the [Blazor Guide](Blazor-Guide).
+| Provider or service | Key under `MapTiles` | What it configures |
+| --- | --- | --- |
+| Google Maps services | `GoogleApiKey` | Google APIs such as geocoding, place search, routing, and GPS snapping. Enable the APIs you use. |
+| GraphHopper | `GraphHopperApiKey` | Routing and geocoding through `OpenStreetMapGraphHopper`. |
+| Bing Maps | `BingClientKey` | Optional client key for Bing layers. Android applies it to Bing Maps and Bing Satellite. |
+| Azure Maps | `AzureSubscriptionKey` | Subscription key for Azure tile layers. |
+| MapTiler Cloud | `MapTilerApiKey` | MapTiler Streets and its tile metadata. |
+| Mapbox | `MapboxAccessToken` | Mapbox Streets and Satellite. |
+| Stadia Maps | `StadiaApiKey` | Stadia Stamen tile layers. |
+| TomTom Orbis | `TomTomApiKey` | TomTom Streets and Satellite. |
+| Nearmap | `NearMapApiKey` | `NearMap` vertical imagery. |
+| Legacy HERE | `HereAppId` and `HereAppCode` | Both values are required for the legacy HERE providers. |
+| CloudMade | `CloudMadeApiKey` | Key for the legacy CloudMade provider. |
 
+### Configure the desktop demos
+
+WinForms, WPF, and Avalonia copy the shared file to the build output. [DesktopSettings](https://github.com/judero01col/GMap.NET/blob/master/Demo/Desktop/DesktopSettings.cs) reads it and applies the local overrides before configuring the registered providers. Put local credentials in the same `MapTiles` section of `Demo/Desktop/appsettings.Local.json` and rebuild. Git ignores that file, and desktop publishing excludes it.
+
+### Configure Blazor Web and Android
+
+- **Blazor Web.** ASP.NET Core reads the shared file. The Development profile loads local credentials from `Demo/Demo.WebBlazor/appsettings.Development.json` as an override. [DemoMap](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/DemoMap.cs) calls `ProviderCredentials.Configure` as it builds the tile catalog.
+- **Android.** [MauiProgram](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/MauiProgram.cs) loads the shared file from `assets/appsettings.json` in the APK and calls `ProviderCredentials.Configure` for the Google and Bing providers available in the demo. Rebuild and redeploy after changing the file. The packaged JSON is readable from the APK, so keep real credentials out of shared builds and source control. [Android configuration example](Blazor-Guide#configure-the-android-demo)
 
 ## Map layers and credentials
 
