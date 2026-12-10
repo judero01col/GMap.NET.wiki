@@ -2,7 +2,7 @@ GMap.NET.Blazor is a Razor class library for interactive Leaflet maps on .NET 6 
 
 ## Install from NuGet
 
-From the directory of a .NET 10 Blazor Web App, install the package.
+From your Blazor or .NET MAUI Blazor Hybrid project directory, install the package. The library targets .NET 6 through .NET 10. Blazor Web Apps with Interactive Server require .NET 8 or later.
 
 ```sh
 dotnet add package GMap.NET.Blazor
@@ -22,6 +22,8 @@ dotnet run --project Demo/Demo.WebBlazor --framework net8.0
 ```
 
 Open [the local demo](http://localhost:5184). The default setup loads Leaflet and OpenStreetMap tiles over the network. Choose a base map in **Map provider**. The selector lists the Core catalog and explains which entries need credentials, a local file, or a projection other than Web Mercator. Some entries use legacy services or cover only specific areas.
+
+On wide screens, the left panel contains the provider, layer visibility, search, and tile cache. The right panel contains overlays, route tools, import and export, and animations. On smaller screens, the panels move below the map.
 
 Use **Coordinates and search** to jump to a latitude and longitude or look up a place. Click or drag the position pin to set the current location. Use **Markers and polygons** to add, move, or remove overlays, then use **Routes** to set the endpoints and fit the resulting path. Routing and geocoding use the selected provider when it supports the relevant service. The demo uses OpenStreetMap as the fallback for providers without that service.
 
@@ -53,21 +55,29 @@ The Android project can also be opened directly in Visual Studio with the .NET M
 
 Install `GMap.NET.Blazor` and enable Interactive Server in a Blazor Web App, or use Blazor Server on .NET 6 or 7. When building from source, use a project reference to `GMap.NET.Blazor`. The demo host shows how to load Leaflet CSS and JavaScript ahead of Blazor and configure the static assets. [Demo host](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Pages/_Host.cshtml) · [Server startup](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Program.cs)
 
-In an interactive component, set the center and zoom. `TileLayer` accepts a browser-accessible raster URL template and attribution. The default layer is OpenStreetMap.
+This example is a page in a Blazor Web App on .NET 8 or later. In Blazor Server and MAUI Blazor Hybrid, the host supplies interactivity. The default layer is OpenStreetMap.
 
 ```razor
+@page "/map"
+@using GMap.NET
 @using GMap.NET.Blazor
 @using static Microsoft.AspNetCore.Components.Web.RenderMode
 @rendermode InteractiveServer
 
-<GMapView Center="@center" Zoom="14" />
+<GMapControl Position="@center" Zoom="14" Markers="@markers" />
 
 @code {
-    private readonly MapPosition center = new(10.99337, -74.79731);
+    private readonly PointLatLng center = new(10.99337, -74.79731);
+    private readonly GMapMarker[] markers =
+    {
+        new(new PointLatLng(10.99389, -74.80694), "Estadio Romelio Martínez")
+    };
 }
 ```
 
-Pass `Markers` or `Route` to draw overlays, and use `MapClicked` to receive the clicked coordinates. When the application uses Core providers on the server, keep credentials server-side and pass the browser your tile endpoint. The demo's map host shows how to configure Core providers, validate XYZ coordinates, and return raster images with their proper MIME types. [Core tile host example](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/DemoMap.cs)
+Use `Markers`, `Routes`, `Polygons`, and `Images` to display `GMapMarker`, `GMapRoute`, `GMapPolygon`, and `GMapImage` overlays. `MapClicked` returns a `PointLatLng`. A `GMapRoute` can also be constructed from a Core `MapRoute` returned by a routing provider.
+
+Set `MapProvider` inside the interactive page to load raster tiles through a Core Web Mercator provider. For a browser-accessible raster URL template with attribution, set `TileLayer`. The web demo uses this approach with its tile endpoint and keeps provider credentials on the server. [Core tile host example](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/DemoMap.cs)
 
 ## Configure demo providers
 

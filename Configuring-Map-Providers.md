@@ -69,6 +69,8 @@ var places = google.SearchPlaces("Museums in Barranquilla, Colombia");
 
 ## Troubleshoot a blank map or denied request
 
+The 2.2.5 release notes summarize the tile download audit across 97 Core provider entries. The audit used default settings and sampled coordinates. Availability can vary by location and provider configuration. [Tile download audit](https://github.com/judero01col/GMap.NET#version-225)
+
 - Verify the app is using a build that contains the provider and the control is set to a supported zoom.
 - Confirm that the key belongs to the correct service and that its restrictions permit requests from the application.
 - Check the response status. A 401 or 403 can indicate an invalid key, a missing API permission, or a restriction. A 429 indicates a rate limit.
