@@ -26,16 +26,28 @@ The demos share [appsettings.json](https://github.com/judero01col/GMap.NET/blob/
 
 ### Development settings and precedence
 
-Start with the shared `appsettings.json` for defaults. In the shared [appsettings.Development.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.Development.json), put only the `MapTiles` keys you want to override. A key present in the Development file takes precedence over the same key in `appsettings.json`. Omitted keys retain their base values. An explicit empty string overrides the base value with an empty string.
+The demos use the shared [appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json) by default. To override individual settings during development, create `Demo/Demo.WebBlazor/appsettings.Development.json` next to it in your checkout. [Git ignores this optional file](https://github.com/judero01col/GMap.NET/blob/master/.gitignore), so each checkout can have its own values.
+
+Add only the `MapTiles` keys you want to override. For example, to try Bing:
+
+```json
+{
+  "MapTiles": {
+    "BingClientKey": "YOUR_BING_MAPS_KEY"
+  }
+}
+```
+
+When active, the Development file takes precedence per key. Omitted keys retain their values from `appsettings.json`. An explicit empty string overrides the base value with an empty string. If the local file is missing, the demos use `appsettings.json` for all file-based settings.
 
 #### Configure the desktop demos
 
-WinForms, WPF, and Avalonia copy the base file to their build output. Debug builds also copy `appsettings.Development.json`. [DesktopSettings](https://github.com/judero01col/GMap.NET/blob/master/Demo/Desktop/DesktopSettings.cs) reads the Development value first for each key, then the base value. Release builds use `appsettings.json`. The Development file is excluded from desktop publishing.
+WinForms, WPF, and Avalonia copy the base file to their build output. Debug builds also copy the local Development file when it exists. [DesktopSettings](https://github.com/judero01col/GMap.NET/blob/master/Demo/Desktop/DesktopSettings.cs) reads both files from the output folder. Release builds use the base file. The Development file is excluded from desktop publishing.
 
 #### Configure Blazor Web and Android
 
-- **Blazor Web.** The launch profile sets the ASP.NET Core environment to `Development`. ASP.NET Core loads `appsettings.json` followed by `appsettings.Development.json` for that environment. The environment controls this behavior independently of the build configuration. The Development file is excluded from publishing.
-- **Android.** [MauiProgram](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/MauiProgram.cs) loads `assets/appsettings.json` from the APK. Debug APKs also package `assets/appsettings.Development.json` and load it after the base file. Release APKs use the base file. Rebuild and redeploy to apply edits. APK assets are readable, so keep real credentials out of shared builds and source control. [Android configuration example](Blazor-Guide#configure-the-android-demo)
+- **Blazor Web.** The launch profile sets the ASP.NET Core environment to `Development`. In that environment, ASP.NET Core loads the local file after `appsettings.json` if it exists. The environment controls this behavior independently of the build configuration. The local file is excluded from publishing.
+- **Android.** [MauiProgram](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/MauiProgram.cs) loads `assets/appsettings.json` from the APK. A Debug build includes the local Development file as an additional asset if it exists at build time. Release APKs and Debug APKs built without the local file use only the base JSON. Rebuild and redeploy to apply edits. APK assets are readable, so keep real credentials out of shared APKs. [Android configuration example](Blazor-Guide#configure-the-android-demo)
 
 ## Map layers and credentials
 
