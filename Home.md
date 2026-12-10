@@ -1,10 +1,27 @@
-## Guides
+Use GMap.NET to display maps in Windows Forms, WPF, Avalonia, or Blazor, and to call geographic services from .NET.
 
-- [Getting started](Getting-Started)
-- [GMap.NET.WinForms guide](WinForms-Guide)
-- [GMap.NET.WinPresentation guide](WPF-Guide)
-- [Configuring map providers](Configuring-Map-Providers)
-- [Routing and Location Services](Routing-and-Location-Services)
-- [Blazor guide](Blazor-Guide)
-- [Building and testing](Building-and-Testing)
+## Get started
+
+- [Choose and install a NuGet package](Getting-Started#choose-a-package)
+- [Display your first map](Getting-Started#display-a-map)
+
+## Integrate a map
+
+| Platform | Guide |
+| --- | --- |
+| Windows Forms | [WinForms guide](WinForms-Guide) |
+| WPF | [WPF guide](WPF-Guide) |
+| Avalonia | [Avalonia setup](Getting-Started#avalonia-setup) |
+| Blazor and .NET MAUI Blazor Hybrid | [Blazor guide](Blazor-Guide) |
+
+## Configure maps and services
+
+- [Map providers](Configuring-Map-Providers) covers tile sources, credentials, attribution, and troubleshooting.
+- [Tile cache and offline maps](Getting-Started#select-a-cache-mode) covers cache modes and local MBTiles.
+- [Routing and location services](Routing-and-Location-Services) covers routes, directions, geocoding, place search, and GPS snapping.
+
+## Work on the library
+
+- [Build and test from source](Building-and-Testing)
 - [Release notes](https://github.com/judero01col/GMap.NET#release-notes)
+- [License](License)

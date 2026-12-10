@@ -65,11 +65,11 @@ map.Overlays.Add(points);
 Controls.Add(map);
 ```
 
-For WPF, declare `xmlns:gmap="clr-namespace:GMap.NET.WindowsPresentation;assembly=GMap.NET.WindowsPresentation"`. For Avalonia, declare `xmlns:gmap="using:GMap.NET.Avalonia"`. In either XAML file add `<gmap:GMapControl x:Name="Map" />`. After `InitializeComponent()`, set `Map.MapProvider`, `Map.Position`, `Map.MinZoom`, `Map.MaxZoom`, and `Map.Zoom`. WPF and Avalonia use their own marker types and add them through the control's `Markers` collection.
+For complete examples with markers, polygons, and routes, see the [WinForms guide](WinForms-Guide) or the [WPF guide](WPF-Guide). For web or hybrid applications, see [Embed the map in an application](Blazor-Guide#embed-the-map-in-an-application).
 
-See the [WinForms, WPF, and Avalonia demos](https://github.com/judero01col/GMap.NET/tree/master/Demo) for working projects.
+### Avalonia setup
 
-For examples with markers, polygons, and routes, see the [GMap.NET.WinForms guide](WinForms-Guide) or the [GMap.NET.WinPresentation guide](WPF-Guide).
+In the Avalonia view, declare `xmlns:gmap="using:GMap.NET.Avalonia"` and add `<gmap:GMapControl x:Name="Map" />`. After `InitializeComponent()`, set `Map.MapProvider`, `Map.Position`, `Map.MinZoom`, `Map.MaxZoom`, and `Map.Zoom`. Add Avalonia markers to the control's `Markers` collection. [Package README](https://github.com/judero01col/GMap.NET/blob/master/GMap.NET/GMap.NET.Avalonia/README.md) · [Avalonia demo](https://github.com/judero01col/GMap.NET/tree/master/Demo/Demo.AvaloniaUi)
 
 ## Draw a route
 
@@ -103,7 +103,7 @@ Set `GMaps.Instance.Mode` before loading the map. The mode is shared by all cont
 
 Use a writable directory for a control's `CacheLocation` if you need to override the default. Only download regions for offline use when the source permits it. A raster MBTiles file you are licensed to use can be opened with `MBTilesMapProvider.Instance.Open(path)`. Check the returned value before assigning the provider to a map.
 
-For C# examples, see [Routing and Location Services](Routing-and-Location-Services).
+For provider-specific cache behavior and attribution, see [Configuring map providers](Configuring-Map-Providers#map-layers-and-credentials).
 
 ## Use the map in LINQPad 5
 

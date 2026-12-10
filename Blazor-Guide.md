@@ -94,7 +94,7 @@ Configure the `MapTiles` section in [appsettings.json](https://github.com/judero
 | CloudMade | `CloudMadeApiKey` |
 | CustomMapProvider | `CustomTileUrl` with an HTTPS template containing `{z}`, `{x}`, and `{y}` |
 
-Legacy Yahoo entries are displayed as unavailable because their tile requests use embedded credentials. To supply the required display credits for an online source, set `MapTiles:Providers:<provider-guid>:Attribution` and `MapTiles:Providers:<provider-guid>:AttributionUrl` in ASP.NET Core configuration. For geographic services, see [Routing and Location Services](Routing-and-Location-Services).
+The legacy Yahoo satellite and hybrid entries appear as unavailable in the demo. To supply the required display credits for an online source, set `MapTiles:Providers:<provider-guid>:Attribution` and `MapTiles:Providers:<provider-guid>:AttributionUrl` in ASP.NET Core configuration. For geographic services, see [Routing and Location Services](Routing-and-Location-Services).
 
 ## Use MBTiles and the browser cache
 

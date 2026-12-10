@@ -1,8 +1,15 @@
-Use GMap.NET to display maps in Windows Forms, WPF, or Avalonia and to call provider services from .NET.
+Start from the [wiki home](Home) for the full guide list, or jump directly to a task.
 
-- [Getting started](Getting-Started) covers installation, creating a map, placing markers, drawing routes, and selecting a cache mode.
-- [GMap.NET.WinForms guide](WinForms-Guide) covers markers, polygons, routes, and click events in Windows Forms.
-- [GMap.NET.WinPresentation guide](WPF-Guide) covers the WPF control, XAML, and interactive map shapes.
-- [Configuring map providers](Configuring-Map-Providers) covers credentials, map layers, service APIs, attribution, and troubleshooting.
-- [Routing and Location Services](Routing-and-Location-Services)
-- [Release notes](https://github.com/judero01col/GMap.NET#release-notes) describe the features and dependencies in each version.
+| Task | Documentation |
+| --- | --- |
+| Select a package for your application | [Choose a package](Getting-Started#choose-a-package) |
+| Add markers, polygons, and routes to a Windows Forms map | [WinForms guide](WinForms-Guide) |
+| Build a WPF map with XAML and interactive shapes | [WPF guide](WPF-Guide) |
+| Add a map control to an Avalonia view | [Avalonia setup](Getting-Started#avalonia-setup) |
+| Embed a map in Blazor or .NET MAUI Blazor Hybrid | [Blazor guide](Blazor-Guide#embed-the-map-in-an-application) |
+| Display a map in LINQPad | [LINQPad utilities](Getting-Started#use-the-map-in-linqpad-5) |
+| Set tile credentials and attribution | [Map layers and credentials](Configuring-Map-Providers#map-layers-and-credentials) |
+| Diagnose missing tiles or denied requests | [Provider troubleshooting](Configuring-Map-Providers#troubleshoot-a-blank-map-or-denied-request) |
+| Use cached tiles or a local MBTiles file | [Select a cache mode](Getting-Started#select-a-cache-mode) |
+| Route, geocode, search for places, or snap GPS points to roads | [Routing and location services](Routing-and-Location-Services#choose-a-service) |
+| Build the library and run tests | [Building and testing](Building-and-Testing) |
