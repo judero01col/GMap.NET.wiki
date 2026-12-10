@@ -26,3 +26,4 @@ Use GMap.NET to display maps in Windows Forms, WPF, Avalonia, or Blazor, and to 
 - [Build and test from source](Building-and-Testing)
 - [Release notes](https://github.com/judero01col/GMap.NET#release-notes)
 - [License](License)
+- [Project update for December 10, 2026](Project-Update-2026-12-10)
