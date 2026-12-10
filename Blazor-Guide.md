@@ -33,7 +33,7 @@ Use **Export and animation** to transfer overlay data as JSON or save the visibl
 
 The Android sample hosts `GMapControl` in a .NET MAUI `BlazorWebView`. It runs the Razor component and its bundled Leaflet assets on the device. The OpenStreetMap base layer downloads tiles over HTTPS. The landmark markers and route are included as sample data.
 
-Choose a layer in **Map provider**. The Android demo uses GMap.NET.Core on the device for Google Maps, Google Satellite, Bing Maps, Bing Satellite, ArcGIS World Street, and ArcGIS World Topo. It sends the raster images to the local WebView without a separate tile server. Bing Maps and Bing Satellite can use an optional client key. The OpenStreetMap default uses the public tile URL directly.
+The **Map provider** selector in [MapDemo.razor](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/Components/MapDemo.razor) uses the `GMapProviders` instances directly for Google Maps, Google Satellite, Bing Maps, Bing Satellite, ArcGIS World Street, and ArcGIS World Topo. The selected provider is passed to `GMapControl.MapProvider`, and GMap.NET.Core supplies its raster tiles to the local WebView. The initial OpenStreetMap layer uses the public tile URL directly.
 
 Use the .NET 10 SDK with the `maui-android` workload and an Android emulator or device. The app requires Android API 24 or higher. From the repository root, run:
 
@@ -53,7 +53,7 @@ The Android project can also be opened directly in Visual Studio with the .NET M
 
 #### Configure the Android demo
 
-Android uses the shared [demo appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json). The [Android project](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/Demo.AndroidBlazor.csproj) includes it as a MAUI asset, which becomes `assets/appsettings.json` in the APK. At startup, [MauiProgram](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/MauiProgram.cs) opens the packaged file, adds its JSON to the MAUI configuration, and passes the `MapTiles` section to the tile providers.
+Android uses the shared [demo appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json). The [Android project](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/Demo.AndroidBlazor.csproj) includes it as a MAUI asset, which becomes `assets/appsettings.json` in the APK. At startup, [MauiProgram](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/MauiProgram.cs) opens the packaged file and adds its JSON to the MAUI configuration.
 
 For a local Bing test, set `BingClientKey` inside the existing `MapTiles` section of the shared file. Keep the other settings.
 
@@ -65,7 +65,7 @@ For a local Bing test, set `BingClientKey` inside the existing `MapTiles` sectio
 }
 ```
 
-Rebuild and redeploy the app so the emulator or device receives the updated APK. The demo trims the key and applies it to both **Bing Maps** and **Bing Satellite**. Leaving it blank preserves the provider defaults, and the initial layer is still OpenStreetMap.
+Rebuild and redeploy the app so the emulator or device receives the updated APK. At startup, `MauiProgram` reads and trims `MapTiles:BingClientKey`. If a key is set, it assigns it to `GMapProviders.BingMap.ClientKey` and `GMapProviders.BingSatelliteMap.ClientKey`. A blank key leaves both providers at their defaults.
 
 The web demo's `appsettings.Development.json` is a web-only override. Anyone with the APK can read its packaged JSON, so keep real credentials out of shared builds and source control.
 
