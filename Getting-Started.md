@@ -69,7 +69,7 @@ For WPF, declare `xmlns:gmap="clr-namespace:GMap.NET.WindowsPresentation;assembl
 
 See the [WinForms, WPF, and Avalonia demos](https://github.com/judero01col/GMap.NET/tree/master/Demo) for working projects.
 
-For a complete example with clickable markers, polygons, and routes, see the [WinForms guide](WinForms-Guide).
+For a complete example with clickable markers, polygons, and routes, see the [WinForms and WPF guide](WinForms-Guide).
 
 ## Draw a route
 

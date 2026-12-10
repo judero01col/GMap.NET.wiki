@@ -1,4 +1,4 @@
-This guide creates a Windows Forms map with an interactive marker, a polygon and a route drawn from coordinates. For WPF, Avalonia or Blazor, start with the [package guide](Getting-Started#choose-a-package).
+This guide creates a Windows Forms map with an interactive marker, a polygon and a route drawn from coordinates. For WPF, see [Use the same map in WPF](#use-the-same-map-in-wpf). For Avalonia or Blazor, see the [package guide](Getting-Started#choose-a-package).
 
 ## Set up the project
 
@@ -146,6 +146,70 @@ The sample path connects the supplied points directly. Its `Distance` is the len
 | Polygon or route ignores clicks | Set `IsHitTestVisible` on the item and verify that hit testing is enabled on the overlay. Click inside the polygon or along the route's stroke. |
 | Need the coordinates under the pointer | Use `OnMapClick` for clicks on the map background, or call `FromLocalToLatLng(e.X, e.Y)` with mouse coordinates relative to the map control. |
 
+## Use the same map in WPF
+
+Install [GMap.NET.WinPresentation](https://www.nuget.org/packages/GMap.NET.WinPresentation) in a WPF application. The provider, cache mode, center coordinates, zoom limits, and route point lists work the same way. Use the WPF control and shape types for display and input.
+
+Add the following XAML namespace to the window and place the control in its layout.
+
+```xml
+xmlns:gmap="clr-namespace:GMap.NET.WindowsPresentation;assembly=GMap.NET.WindowsPresentation"
+```
+
+```xml
+<gmap:GMapControl x:Name="Map" />
+```
+
+Add the following imports to the window's code-behind.
+
+```csharp
+using System.Windows;
+using System.Windows.Controls;
+using GMap.NET;
+using GMap.NET.MapProviders;
+using GMap.NET.WindowsPresentation;
+```
+
+After `InitializeComponent()`, configure the map and add the features below. Apply the same User-Agent and attribution guidance above when using the public OpenStreetMap tile server.
+
+```csharp
+GMapProvider.UserAgent = "MyMapApp/1.0 (+https://example.com/contact)";
+GMaps.Instance.Mode = AccessMode.ServerAndCache;
+Map.MapProvider = GMapProviders.OpenStreetMap;
+Map.MinZoom = 2;
+Map.MaxZoom = 18;
+Map.Position = new PointLatLng(11.0090, -74.8038);
+Map.Zoom = 14;
+Map.ShowCenter = false;
+
+var button = new Button { Content = "Meeting point", ToolTip = "Meeting point" };
+button.Click += (_, _) => Title = "Marker: meeting point";
+Map.Markers.Add(new GMapMarker(new PointLatLng(11.0100, -74.8012))
+{
+    Shape = button,
+    Offset = new Point(-12, -12),
+    ZIndex = 10
+});
+
+Map.Markers.Add(new GMapPolygon(new[]
+{
+    new PointLatLng(11.0134, -74.8083),
+    new PointLatLng(11.0134, -74.8050),
+    new PointLatLng(11.0107, -74.8050),
+    new PointLatLng(11.0107, -74.8083)
+}));
+
+Map.Markers.Add(new GMapRoute(new[]
+{
+    new PointLatLng(11.0086, -74.8067),
+    new PointLatLng(11.0069, -74.8045),
+    new PointLatLng(11.0075, -74.8014)
+}));
+```
+
+In WPF, markers, polygons, and routes all go in `Map.Markers`. Use WPF events on the marker's `Shape` for interaction. To style a polygon or route or respond to clicks, derive from the corresponding WPF class and override `CreatePath`. Call the base implementation, configure the returned WPF `Path`, and set its `IsHitTestVisible` to `true` before attaching a mouse handler. For a calculated route, construct the WPF `GMapRoute` from the provider result's `Points`.
+
 ## Further reading
 
-Independent Software's original GMap.NET 1.7 series covers [map setup](https://www.independent-software.com/gmap-net-beginners-tutorial-maps-markers-polygons-routes-updated-for-vs2015-and-gmap1-7.html), [clickable markers](https://www.independent-software.com/gmap-net-beginners-tutorial-adding-clickable-markers-to-your-map-updates-for-vs2015-and-gmap-1-7.html), and [polygons and routes](https://www.independent-software.com/gmap-net-beginners-tutorial-adding-polygons-and-routes-to-your-map-updated-for-vs-2015-and-gmap-net-1-7.html). For more examples using the current source, see the [WinForms demo](https://github.com/judero01col/GMap.NET/tree/master/Demo/Demo.WindowsForms).
+- [WinForms demo](https://github.com/judero01col/GMap.NET/tree/master/Demo/Demo.WindowsForms)
+- [WPF demo](https://github.com/judero01col/GMap.NET/tree/master/Demo/Demo.WindowsPresentation)
