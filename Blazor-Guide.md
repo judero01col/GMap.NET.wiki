@@ -33,7 +33,7 @@ Use **Export and animation** to transfer overlay data as JSON or save the visibl
 
 The Android sample hosts `GMapControl` in a .NET MAUI `BlazorWebView`. It runs the Razor component and its bundled Leaflet assets on the device. The OpenStreetMap base layer downloads tiles over HTTPS. The landmark markers and route are included as sample data.
 
-Choose a layer in **Map provider**. The Android demo uses GMap.NET.Core on the device for Google Maps, Google Satellite, Bing Maps, Bing Satellite, ArcGIS World Street, and ArcGIS World Topo. It sends the raster images to the local WebView without a separate tile server or a configured API key. The OpenStreetMap default uses the public tile URL directly.
+Choose a layer in **Map provider**. The Android demo uses GMap.NET.Core on the device for Google Maps, Google Satellite, Bing Maps, Bing Satellite, ArcGIS World Street, and ArcGIS World Topo. It sends the raster images to the local WebView without a separate tile server. Bing Maps and Bing Satellite can use an optional client key. The OpenStreetMap default uses the public tile URL directly.
 
 Use the .NET 10 SDK with the `maui-android` workload and an Android emulator or device. The app requires Android API 24 or higher. From the repository root, run:
 
@@ -50,6 +50,24 @@ dotnet build Demo/Demo.AndroidBlazor -p:AndroidDemoFramework=net8.0
 
 The Android project can also be opened directly in Visual Studio with the .NET MAUI tools installed. Use the **Base map**, **Landmarks**, and **Route** switches to toggle layers, select **Fit route** to center the sample route, or tap the map to read coordinates. [Android demo source](https://github.com/judero01col/GMap.NET/tree/master/Demo/Demo.AndroidBlazor)
 
+
+#### Configure the Android demo
+
+Android uses the shared [demo appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json). The [Android project](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/Demo.AndroidBlazor.csproj) includes it as a MAUI asset, which becomes `assets/appsettings.json` in the APK. At startup, [MauiProgram](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/MauiProgram.cs) opens the packaged file, adds its JSON to the MAUI configuration, and passes the `MapTiles` section to the tile providers.
+
+For a local Bing test, set `BingClientKey` inside the existing `MapTiles` section of the shared file. Keep the other settings.
+
+```json
+{
+  "MapTiles": {
+    "BingClientKey": "YOUR_BING_MAPS_KEY"
+  }
+}
+```
+
+Rebuild and redeploy the app so the emulator or device receives the updated APK. The demo trims the key and applies it to both **Bing Maps** and **Bing Satellite**. Leaving it blank preserves the provider defaults, and the initial layer is still OpenStreetMap.
+
+The web demo's `appsettings.Development.json` is a web-only override. Anyone with the APK can read its packaged JSON, so keep real credentials out of shared builds and source control.
 
 ## Embed the map in an application
 
@@ -81,7 +99,7 @@ Set `MapProvider` inside the interactive page to load raster tiles through a Cor
 
 ## Configure demo providers
 
-Configure the `MapTiles` section in [appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json) before starting the demo. For local credentials, put the values in the same section of `Demo/Demo.WebBlazor/appsettings.Development.json`. The Development launch profile loads this ignored file automatically.
+For Blazor Web, configure the `MapTiles` section in [appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json) before starting the demo. For local credentials, put the values in the same section of `Demo/Demo.WebBlazor/appsettings.Development.json`. The Development launch profile loads this ignored file automatically.
 
 | Provider | Key under `MapTiles` |
 | --- | --- |
