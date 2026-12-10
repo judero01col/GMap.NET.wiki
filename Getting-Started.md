@@ -2,13 +2,13 @@
 
 | Application | NuGet package | Control namespace |
 | --- | --- | --- |
+| Core library using provider services | [GMap.NET.Core](https://www.nuget.org/packages/GMap.NET.Core) | `GMap.NET` and `GMap.NET.MapProviders` 
 | Avalonia | [GMap.NET.Avalonia](https://www.nuget.org/packages/GMap.NET.Avalonia) | `GMap.NET.Avalonia` |
 | Blazor Server, Blazor Web App, or .NET MAUI Blazor Hybrid (.NET 6–10) | [GMap.NET.Blazor](https://www.nuget.org/packages/GMap.NET.Blazor) | `GMap.NET.Blazor` |
 | Windows Forms | [GMap.NET.WinForms](https://www.nuget.org/packages/GMap.NET.WinForms) | `GMap.NET.WindowsForms` |
 | WPF | [GMap.NET.WinPresentation](https://www.nuget.org/packages/GMap.NET.WinPresentation) | `GMap.NET.WindowsPresentation` |
-| Windows Forms and WPF (retired metapackage) | [GMap.NET.Windows](https://www.nuget.org/packages/GMap.NET.Windows) | — |
 | LINQPad and Windows Forms utilities | [GMap.NET.Utils](https://www.nuget.org/packages/GMap.NET.Utils) | `GMap.NET.WindowsForms.MapUtils` |
-| Library or console app using provider services | [GMap.NET.Core](https://www.nuget.org/packages/GMap.NET.Core) | `GMap.NET` and `GMap.NET.MapProviders` |
+
 
 For example, run `dotnet add package GMap.NET.WinForms` in a Windows Forms project. The UI package pulls in Core. Check the package's Frameworks tab for the target frameworks of the version you install. If a provider is listed under **Unreleased** in the [release notes](https://github.com/judero01col/GMap.NET#release-notes), use a build that contains that provider.
 
