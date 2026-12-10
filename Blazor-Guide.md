@@ -55,7 +55,7 @@ The Android project can also be opened directly in Visual Studio with the .NET M
 
 Android uses the shared [demo appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json). The [Android project](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/Demo.AndroidBlazor.csproj) includes it as a MAUI asset, which becomes `assets/appsettings.json` in the APK. At startup, [MauiProgram](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/MauiProgram.cs) opens the packaged file and adds its JSON to the MAUI configuration. It then calls [ProviderCredentials.Configure](https://github.com/judero01col/GMap.NET/blob/master/Demo/Shared/ProviderCredentials.cs) for the Google and Bing providers used by the demo.
 
-For a local Bing test, set `BingClientKey` inside the existing `MapTiles` section of the shared file. Keep the other settings.
+For a local Bing test, set `BingClientKey` under `MapTiles` in [appsettings.Development.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.Development.json) and build in Debug. MAUI loads it after `appsettings.json`. The Development key takes precedence and any omitted keys come from the base file.
 
 ```json
 {
@@ -67,7 +67,7 @@ For a local Bing test, set `BingClientKey` inside the existing `MapTiles` sectio
 
 Rebuild and redeploy the app so the emulator or device receives the updated APK. `MauiProgram` passes the `MapTiles` settings to `ProviderCredentials`, which trims the key and assigns it to `GMapProviders.BingMap.ClientKey` and `GMapProviders.BingSatelliteMap.ClientKey` when set. A blank key leaves both providers at their defaults.
 
-The web demo's `appsettings.Development.json` is a web-only override. Anyone with the APK can read its packaged JSON, so keep real credentials out of shared builds and source control.
+Release APKs include the base file. Anyone with a Debug APK can read both packaged settings files, so keep real credentials out of shared builds and source control.
 
 ## Embed the map in an application
 
@@ -99,7 +99,7 @@ Set `MapProvider` inside the interactive page to load raster tiles through a Cor
 
 ## Configure demo providers
 
-For Blazor Web, configure the `MapTiles` section in [appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json) before starting the demo. For local credentials, put the values in the same section of `Demo/Demo.WebBlazor/appsettings.Development.json`. The Development launch profile loads this ignored file automatically.
+For Blazor Web, put defaults under `MapTiles` in [appsettings.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.json) and overrides in the same section of [appsettings.Development.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.Development.json). The launch profile sets `ASPNETCORE_ENVIRONMENT` to `Development`, so ASP.NET Core loads the override file after the base file. Add only the keys you want to replace.
 
 See the [demo credential table](Configuring-Map-Providers#configure-demo-credentials) for all keys and the providers that use them. For `CustomMapProvider`, set `MapTiles:CustomTileUrl` to an HTTPS tile template containing `{z}`, `{x}`, and `{y}`.
 

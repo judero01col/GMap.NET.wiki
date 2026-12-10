@@ -24,14 +24,18 @@ The demos share [appsettings.json](https://github.com/judero01col/GMap.NET/blob/
 | Legacy HERE | `HereAppId` and `HereAppCode` | Both values are required for the legacy HERE providers. |
 | CloudMade | `CloudMadeApiKey` | Key for the legacy CloudMade provider. |
 
-### Configure the desktop demos
+### Development settings and precedence
 
-WinForms, WPF, and Avalonia copy the shared file to the build output. [DesktopSettings](https://github.com/judero01col/GMap.NET/blob/master/Demo/Desktop/DesktopSettings.cs) reads it and applies the local overrides before configuring the registered providers. Put local credentials in the same `MapTiles` section of `Demo/Desktop/appsettings.Local.json` and rebuild. Git ignores that file, and desktop publishing excludes it.
+Start with the shared `appsettings.json` for defaults. In the shared [appsettings.Development.json](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/appsettings.Development.json), put only the `MapTiles` keys you want to override. A key present in the Development file takes precedence over the same key in `appsettings.json`. Omitted keys retain their base values. An explicit empty string overrides the base value with an empty string.
 
-### Configure Blazor Web and Android
+#### Configure the desktop demos
 
-- **Blazor Web.** ASP.NET Core reads the shared file. The Development profile loads local credentials from `Demo/Demo.WebBlazor/appsettings.Development.json` as an override. [DemoMap](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/DemoMap.cs) calls `ProviderCredentials.Configure` as it builds the tile catalog.
-- **Android.** [MauiProgram](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/MauiProgram.cs) loads the shared file from `assets/appsettings.json` in the APK and calls `ProviderCredentials.Configure` for the Google and Bing providers available in the demo. Rebuild and redeploy after changing the file. The packaged JSON is readable from the APK, so keep real credentials out of shared builds and source control. [Android configuration example](Blazor-Guide#configure-the-android-demo)
+WinForms, WPF, and Avalonia copy the base file to their build output. Debug builds also copy `appsettings.Development.json`. [DesktopSettings](https://github.com/judero01col/GMap.NET/blob/master/Demo/Desktop/DesktopSettings.cs) reads the Development value first for each key, then the base value. Release builds use `appsettings.json`. The Development file is excluded from desktop publishing.
+
+#### Configure Blazor Web and Android
+
+- **Blazor Web.** The launch profile sets the ASP.NET Core environment to `Development`. ASP.NET Core loads `appsettings.json` followed by `appsettings.Development.json` for that environment. The environment controls this behavior independently of the build configuration. The Development file is excluded from publishing.
+- **Android.** [MauiProgram](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.AndroidBlazor/MauiProgram.cs) loads `assets/appsettings.json` from the APK. Debug APKs also package `assets/appsettings.Development.json` and load it after the base file. Release APKs use the base file. Rebuild and redeploy to apply edits. APK assets are readable, so keep real credentials out of shared builds and source control. [Android configuration example](Blazor-Guide#configure-the-android-demo)
 
 ## Map layers and credentials
 
