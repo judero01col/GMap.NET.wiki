@@ -1,4 +1,4 @@
-GMap.NET.Blazor is a .NET 10 Razor class library for interactive Leaflet maps. The sample uses Blazor Interactive Server and can render browser-accessible raster sources or raster tiles served through GMap.NET.Core.
+GMap.NET.Blazor is a Razor class library for interactive Leaflet maps on .NET 6 through .NET 10. The web demo uses Blazor Server and can render browser-accessible raster sources or raster tiles served through GMap.NET.Core.
 
 ## Install from NuGet
 
@@ -11,12 +11,14 @@ dotnet add package GMap.NET.Blazor
 In Visual Studio's Package Manager Console, use `Install-Package GMap.NET.Blazor`.
 
 
-## Run the demo
+## Running the Blazor demos
 
-From the repository root, run the demo with the .NET 10 SDK.
+### Web demo
+
+Build the web demo with the .NET 10 SDK or later. Install the ASP.NET Core runtime for the target you want to run, then choose `net6.0`, `net7.0`, `net8.0`, `net9.0`, or `net10.0`. Run from the repository root.
 
 ```powershell
-dotnet run --project Demo/Demo.WebBlazor
+dotnet run --project Demo/Demo.WebBlazor --framework net8.0
 ```
 
 Open [the local demo](http://localhost:5184). The default setup loads Leaflet and OpenStreetMap tiles over the network. Choose a base map in **Map provider**. The selector lists the Core catalog and explains which entries need credentials, a local file, or a projection other than Web Mercator. Some entries use legacy services or cover only specific areas.
@@ -25,9 +27,9 @@ Use **Coordinates and search** to jump to a latitude and longitude or look up a 
 
 Use **Export and animation** to transfer overlay data as JSON or save the visible map as SVG. The SVG includes raster tiles the browser can read. The panel also offers a performance test, simulated transport, and live Vilnius vehicle positions. The web map uses a fixed north-up orientation.
 
-## Run the Android Blazor Hybrid demo
+### Android Blazor Hybrid demo
 
-The Android sample hosts `GMapView` in a .NET MAUI `BlazorWebView`. It runs the Razor component and its bundled Leaflet assets on the device. The OpenStreetMap base layer downloads tiles over HTTPS. The landmark markers and route are included as sample data.
+The Android sample hosts `GMapControl` in a .NET MAUI `BlazorWebView`. It runs the Razor component and its bundled Leaflet assets on the device. The OpenStreetMap base layer downloads tiles over HTTPS. The landmark markers and route are included as sample data.
 
 Choose a layer in **Map provider**. The Android demo uses GMap.NET.Core on the device for Google Maps, Google Satellite, Bing Maps, Bing Satellite, ArcGIS World Street, and ArcGIS World Topo. It sends the raster images to the local WebView without a separate tile server or a configured API key. The OpenStreetMap default uses the public tile URL directly.
 
@@ -38,12 +40,18 @@ dotnet workload restore Demo/Demo.AndroidBlazor/Demo.AndroidBlazor.csproj
 dotnet build Demo/Demo.AndroidBlazor/Demo.AndroidBlazor.csproj -t:Run -f net10.0-android
 ```
 
+The Android demo defaults to .NET 10. To build for an earlier target, select a .NET SDK with the corresponding MAUI Android workload, verify the SDK with `dotnet --version`, and pass `AndroidDemoFramework`. This also selects the matching target for the Core and Blazor project references. The .NET 7 SDK with its MAUI Android workload and JDK 11 can build the .NET 6 and 7 targets.
+
+```powershell
+dotnet build Demo/Demo.AndroidBlazor -p:AndroidDemoFramework=net8.0
+```
+
 The Android project can also be opened directly in Visual Studio with the .NET MAUI tools installed. Use the **Base map**, **Landmarks**, and **Route** switches to toggle layers, select **Fit route** to center the sample route, or tap the map to read coordinates. [Android demo source](https://github.com/judero01col/GMap.NET/tree/master/Demo/Demo.AndroidBlazor)
 
 
 ## Embed the map in an application
 
-Install `GMap.NET.Blazor` and enable Interactive Server. When building from source, use a project reference to `GMap.NET.Blazor`. The demo host shows how to load Leaflet CSS and JavaScript ahead of Blazor and configure the static assets. [Demo host](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Components/App.razor) · [Server startup](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Program.cs)
+Install `GMap.NET.Blazor` and enable Interactive Server in a Blazor Web App, or use Blazor Server on .NET 6 or 7. When building from source, use a project reference to `GMap.NET.Blazor`. The demo host shows how to load Leaflet CSS and JavaScript ahead of Blazor and configure the static assets. [Demo host](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Pages/_Host.cshtml) · [Server startup](https://github.com/judero01col/GMap.NET/blob/master/Demo/Demo.WebBlazor/Program.cs)
 
 In an interactive component, set the center and zoom. `TileLayer` accepts a browser-accessible raster URL template and attribution. The default layer is OpenStreetMap.
 
