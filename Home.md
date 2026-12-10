@@ -1,7 +1,8 @@
 ## Guides
 
 - [Getting started](Getting-Started)
-- [WinForms and WPF guide](WinForms-Guide)
+- [GMap.NET.WinForms guide](WinForms-Guide)
+- [GMap.NET.WinPresentation guide](WPF-Guide)
 - [Configuring map providers](Configuring-Map-Providers)
 - [Routing and Location Services](Routing-and-Location-Services)
 - [Blazor guide](Blazor-Guide)
