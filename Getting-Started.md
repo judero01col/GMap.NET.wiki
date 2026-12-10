@@ -1,13 +1,13 @@
 ## Choose a package
 
-| Application | NuGet package | Control namespace |
-| --- | --- | --- |
-| Core library using provider services | [GMap.NET.Core](https://www.nuget.org/packages/GMap.NET.Core) | `GMap.NET` and `GMap.NET.MapProviders` 
-| Avalonia | [GMap.NET.Avalonia](https://www.nuget.org/packages/GMap.NET.Avalonia) | `GMap.NET.Avalonia` |
-| Blazor Server, Blazor Web App, or .NET MAUI Blazor Hybrid (.NET 6–10) | [GMap.NET.Blazor](https://www.nuget.org/packages/GMap.NET.Blazor) | `GMap.NET.Blazor` |
-| Windows Forms | [GMap.NET.WinForms](https://www.nuget.org/packages/GMap.NET.WinForms) | `GMap.NET.WindowsForms` |
-| WPF | [GMap.NET.WinPresentation](https://www.nuget.org/packages/GMap.NET.WinPresentation) | `GMap.NET.WindowsPresentation` |
-| LINQPad and Windows Forms utilities | [GMap.NET.Utils](https://www.nuget.org/packages/GMap.NET.Utils) | `GMap.NET.WindowsForms.MapUtils` |
+| Application | NuGet package | Control namespace | Project folder |
+| --- | --- | --- | --- |
+| Core library using provider services | [GMap.NET.Core](https://www.nuget.org/packages/GMap.NET.Core) | `GMap.NET` and `GMap.NET.MapProviders` | [Source](https://github.com/judero01col/GMap.NET/tree/master/GMap.NET/GMap.NET.Core) |
+| Avalonia | [GMap.NET.Avalonia](https://www.nuget.org/packages/GMap.NET.Avalonia) | `GMap.NET.Avalonia` | [Source](https://github.com/judero01col/GMap.NET/tree/master/GMap.NET/GMap.NET.Avalonia) |
+| Blazor Server, Blazor Web App, or .NET MAUI Blazor Hybrid (.NET 6–10) | [GMap.NET.Blazor](https://www.nuget.org/packages/GMap.NET.Blazor) | `GMap.NET.Blazor` | [Source](https://github.com/judero01col/GMap.NET/tree/master/GMap.NET/GMap.NET.Blazor) |
+| Windows Forms | [GMap.NET.WinForms](https://www.nuget.org/packages/GMap.NET.WinForms) | `GMap.NET.WindowsForms` | [Source](https://github.com/judero01col/GMap.NET/tree/master/GMap.NET/GMap.NET.WindowsForms) |
+| WPF | [GMap.NET.WinPresentation](https://www.nuget.org/packages/GMap.NET.WinPresentation) | `GMap.NET.WindowsPresentation` | [Source](https://github.com/judero01col/GMap.NET/tree/master/GMap.NET/GMap.NET.WindowsPresentation) |
+| LINQPad and Windows Forms utilities | [GMap.NET.Utils](https://www.nuget.org/packages/GMap.NET.Utils) | `GMap.NET.WindowsForms.MapUtils` | [Source](https://github.com/judero01col/GMap.NET/tree/master/GMap.NET/GMap.NET.Utils) |
 
 
 For example, run `dotnet add package GMap.NET.WinForms` in a Windows Forms project. The UI package pulls in Core. Check the package's Frameworks tab for the target frameworks of the version you install. If a provider is listed under **Unreleased** in the [release notes](https://github.com/judero01col/GMap.NET#release-notes), use a build that contains that provider.
@@ -29,7 +29,7 @@ Install-Package GMap.NET.Core
 
 The utilities package was renamed from `GMap.NET.WinForms.Utils` to `GMap.NET.Utils`. The Avalonia package was renamed from `GMap.NET.WinAvalonia` to `GMap.NET.Avalonia`. With the Windows metapackage retired, install `GMap.NET.WinForms` for Windows Forms or `GMap.NET.WinPresentation` for WPF.
 
-Package builds from the current source include a dedicated README for each package with installation and usage instructions. The source files are in the repository's [package readmes directory](https://github.com/judero01col/GMap.NET/tree/master/GMap.NET/PackageReadmes).
+Each active NuGet package includes a README with installation and usage instructions. The project links above lead to the source folders.
 
 
 ## Display a map
